@@ -209,7 +209,9 @@ else. No Notes table is queried and no Notes class is referenced.
 - `tbt_notes_record_activity()` (Notes 1.22.0) is the single write: a
   homework's first score, reported once to TBT Results. It is checked with
   `function_exists()` where it is called, and its absence or its `WP_Error`
-  never fails a save.
+  never fails a save. It passes the row's own `class_id`, so the result goes
+  under the lesson's class (Notes 1.27.0+ uses it only if the student is in
+  that class; older Notes ignores it).
 - `<div class="tbt-notes-slot" data-tbt-slot="lesson-foot">` is where the card
   mounts.
 - `tbt-notes:lesson-view` on `document` says a slot has just been rendered.
