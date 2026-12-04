@@ -368,6 +368,11 @@ class TBT_Homework_REST {
 	 * and object_ref is the lesson, because TBT Results groups "who did this
 	 * homework" by lesson.
 	 *
+	 * class_id is the row's own, copied from the lesson context when the
+	 * homework was written, so the result goes under the class the lesson
+	 * belongs to. Notes 1.27.0+ uses it only if the student is in that class
+	 * (else her home class); older Notes ignores the key.
+	 *
 	 * Notes may be inactive or older than 1.22.0, and record_activity() may
 	 * refuse: in every one of those cases nothing happens, the row keeps a
 	 * NULL activity_id, and the next scored save tries again. A later change
@@ -382,6 +387,7 @@ class TBT_Homework_REST {
 
 		$lesson_id = (int) $row['lesson_id'];
 		$title     = '';
+		$context   = null;
 
 		if ( function_exists( 'tbt_notes_lesson_context' ) ) {
 			$context = tbt_notes_lesson_context( $lesson_id );
@@ -399,6 +405,7 @@ class TBT_Homework_REST {
 					'object_title' => $title,
 					'score'        => $score['score'],
 					'score_max'    => $score['score_max'],
+					'class_id'     => (int) ( $row['class_id'] ?? 0 ),
 				)
 			);
 		} catch ( \Throwable $e ) {
